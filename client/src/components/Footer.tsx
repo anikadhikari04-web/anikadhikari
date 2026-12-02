@@ -1,68 +1,113 @@
 import { Link } from "wouter";
-import { Youtube, Instagram, Twitter, Mail, Phone } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { SITE } from "@/data/site";
+import { scrollToPosition } from "@/lib/smoothScroll";
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-white/10 py-12 mt-auto relative z-20">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-1">
-            <Link href="/" className="text-2xl font-heading font-bold tracking-tighter mb-4 block">
-              ANIK<span className="text-primary">.</span>
-            </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed">
-              Professional video editing, thumbnail design, and web development services tailored to elevate your brand.
-            </p>
-          </div>
-          
-          <div>
-            <h4 className="font-heading font-semibold text-foreground mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/about" className="hover:text-primary transition-colors">About Me</Link></li>
-              <li><Link href="/portfolio" className="hover:text-primary transition-colors">Portfolio</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-heading font-semibold text-foreground mb-4">Services</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/editing" className="hover:text-primary transition-colors">Video Editing</Link></li>
-              <li><Link href="/portfolio" className="hover:text-primary transition-colors">Thumbnail Design</Link></li>
-              <li><Link href="/portfolio" className="hover:text-primary transition-colors">Web Development</Link></li>
-              <li><Link href="/support" className="hover:text-primary transition-colors">Support</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-heading font-semibold text-foreground mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-primary" />
-                <a href="mailto:glisticgamerofficial@gmail.com" className="hover:text-primary transition-colors">glisticgamerofficial@gmail.com</a>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-primary" />
-                <a href="tel:+919434190516" className="hover:text-primary transition-colors">+91 9434190516</a>
-              </li>
-            </ul>
-            <div className="flex items-center gap-4 mt-6">
-              <a href="https://www.youtube.com/@GlisticGamer" target="_blank" rel="noopener noreferrer" className="bg-white/5 p-2 rounded-full hover:bg-primary hover:text-white transition-all duration-300 group">
-                <Youtube className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              </a>
-              <a href="#" className="bg-white/5 p-2 rounded-full hover:bg-primary hover:text-white transition-all duration-300 group">
-                <Instagram className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              </a>
-              <a href="#" className="bg-white/5 p-2 rounded-full hover:bg-primary hover:text-white transition-all duration-300 group">
-                <Twitter className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              </a>
+    <footer className="studio-dark-section py-14 px-4 sm:px-6 lg:px-10 text-sm">
+      <div className="container mx-auto max-w-6xl 2xl:max-w-[1440px]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+          {/* WORK */}
+          <div className="md:col-span-6">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#9aa6b4] mb-4">
+              WORK
+            </h4>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-[#dce3eb]">
+              <Link href="/web-development" className="hover:text-white transition-colors">
+                Web Development
+              </Link>
+              <Link href="/video-editing" className="hover:text-white transition-colors">
+                Video Editing
+              </Link>
+              <Link href="/thumbnail-design" className="hover:text-white transition-colors">
+                Graphic Design
+              </Link>
+              <Link href="/colabs" className="hover:text-white transition-colors">
+                Colabs &amp; Servers
+              </Link>
+              <Link href="/portfolio" className="hover:text-white transition-colors">
+                All Projects
+              </Link>
             </div>
           </div>
+
+          {/* NAVIGATE */}
+          <div className="md:col-span-3">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#9aa6b4] mb-4">
+              NAVIGATE
+            </h4>
+            <ul className="space-y-2.5 text-[#dce3eb]">
+              <li>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    sessionStorage.removeItem("scrollToSection");
+                    window.location.assign("/");
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Home
+                </a>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  My story
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white transition-colors">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/support" className="hover:text-white transition-colors">
+                  Support
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* STATUS */}
+          <div className="md:col-span-3">
+            <h4 className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#9aa6b4] mb-4">
+              STATUS
+            </h4>
+            <ul className="space-y-2.5 text-[#dce3eb]">
+              <li>Available for work</li>
+              <li>Remote-first, worldwide</li>
+              <li>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="hover:text-white transition-colors break-all"
+                >
+                  {SITE.email}
+                </a>
+              </li>
+              <li>
+                <a href={SITE.phoneHref} className="hover:text-white transition-colors">
+                  {SITE.phone}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-        
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Anik Adhikari. All rights reserved.</p>
-          <p>Designed & Built by Anik Adhikari</p>
+
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9aa6b4]">
+          <p>
+            &copy; {new Date().getFullYear()} {SITE.owner}. Designed and built by{" "}
+            {SITE.owner} ({SITE.brand}).
+          </p>
+
+          <button
+            type="button"
+            onClick={() => scrollToPosition(0)}
+            className="inline-flex items-center gap-1.5 text-[#d5dde6] hover:text-white transition-colors cursor-pointer"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </footer>

@@ -4,3 +4,7 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+.env*
+temp_verify
+temp_frames
+temp_anim_frames
