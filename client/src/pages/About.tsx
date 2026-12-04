@@ -165,7 +165,7 @@ export default function About() {
             <div className="flex flex-col gap-3 w-full max-w-xs">
               <a
                 href={SITE.resumePath}
-                download="Anik_Adhikari_Resume.png"
+                download="Anik_Adhikari_Resume.jpg"
                 {...anticipationMotionProps}
                 className="pill-cta-primary justify-between cursor-pointer"
               >

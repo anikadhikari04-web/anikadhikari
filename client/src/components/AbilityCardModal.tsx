@@ -139,7 +139,7 @@ export function AbilityCardModal({ open, onClose }: AbilityCardModalProps) {
           <div className="flex flex-wrap gap-2.5">
             <a
               href={SITE.resumePath}
-              download="Anik_Adhikari_Resume.png"
+              download="Anik_Adhikari_Resume.jpg"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f4f1ea] text-[#181a1f] text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               <Download className="w-3.5 h-3.5" />

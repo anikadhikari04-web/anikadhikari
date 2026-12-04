@@ -66,7 +66,7 @@ export const SITE = {
     "https://drive.google.com/drive/folders/1bShXUBgyjYSSlbMs6ZlZcXMaRKUgKY4k?usp=sharing",
   serververseTeamUrl: "https://www.serververse.com/team",
   logoPath: "/logo.png",
-  resumePath: "/resume/resume.png",
+  resumePath: "/resume/resume.jpg",
   colabsAssets: {
     webpageScreenshot: "/animation-assets/serververse-team.png",
     portraitCircle: "/animation-assets/portrait-circle.png",
