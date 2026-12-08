@@ -61,7 +61,6 @@ export const SITE = {
   whatsappUrl: "https://wa.me/919434190516",
   discordUrl: "https://discord.com/users/1237266648491233280",
   youtubeUrl: "https://www.youtube.com/@GlisticGamer",
-  youtubeAboutEmbed: "https://www.youtube.com/embed/GzhQgFYSjmU",
   googleDriveMoreUrl:
     "https://drive.google.com/drive/folders/1bShXUBgyjYSSlbMs6ZlZcXMaRKUgKY4k?usp=sharing",
   serververseTeamUrl: "https://www.serververse.com/team",

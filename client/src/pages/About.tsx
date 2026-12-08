@@ -78,31 +78,6 @@ export default function About() {
           </div>
         </div>
 
-        {/* YouTube Intro Section */}
-        <section className="mb-24">
-          <div className="mb-8">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--ink-muted)] mb-2">
-              Studio Introduction
-            </p>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-[var(--ink-primary)]">
-              About Glistic Works
-            </h2>
-          </div>
-
-          <div className="max-w-4xl rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-black shadow-2xl">
-            <div className="aspect-video">
-              <iframe
-                className="w-full h-full"
-                src={SITE.youtubeAboutEmbed}
-                title="About Glistic Works"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </section>
-
         {/* Expertise & Stats */}
         <section className="mb-24 grid grid-cols-1 md:grid-cols-3 gap-6">
           {EXPERTISE_CARDS.map((card) => (

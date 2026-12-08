@@ -161,7 +161,7 @@ export function AbilityCardModal({ open, onClose }: AbilityCardModalProps) {
             onClick={onClose}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[#d4af37] hover:underline"
           >
-            Full Story &amp; Video Intro
+            Full Story &amp; Resume
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
