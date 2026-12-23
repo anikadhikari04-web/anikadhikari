@@ -2,11 +2,23 @@ import { Link } from "wouter";
 import { ArrowUp } from "lucide-react";
 import { SITE } from "@/data/site";
 import { scrollToPosition } from "@/lib/smoothScroll";
+import { ChristmasStringLights, SnowdriftBank } from "@/components/WinterDecor";
 
 export function Footer() {
   return (
-    <footer className="studio-dark-section py-14 px-4 sm:px-6 lg:px-10 text-sm">
-      <div className="container mx-auto max-w-6xl 2xl:max-w-[1440px]">
+    <footer className="studio-dark-section relative pt-16 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-10 text-sm overflow-x-clip">
+      {/* Top Festive Garland + Edge Snowdrift */}
+      <SnowdriftBank
+        position="top"
+        variant="edge"
+        className="absolute -top-4 left-0 right-0 z-10 opacity-90"
+      />
+      <ChristmasStringLights
+        variant="garland"
+        className="absolute top-1 left-0 right-0 z-40"
+      />
+
+      <div className="container mx-auto max-w-6xl 2xl:max-w-[1440px] relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/12">
           {/* WORK */}
           <div className="md:col-span-6">
@@ -94,7 +106,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9aa6b4]">
+        <div className="relative z-20 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9aa6b4]">
           <p>
             &copy; {new Date().getFullYear()} {SITE.owner}. Designed and built by{" "}
             {SITE.owner} ({SITE.brand}).
@@ -110,6 +122,13 @@ export function Footer() {
           </button>
         </div>
       </div>
+
+      {/* Bottom Ground Snowdrifts (`05-snow-floating-ground-drifts.svg`) */}
+      <SnowdriftBank
+        position="bottom"
+        variant="corners"
+        className="absolute bottom-0 left-0 right-0 z-0 opacity-95"
+      />
     </footer>
   );
 }

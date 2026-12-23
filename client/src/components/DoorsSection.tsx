@@ -4,6 +4,7 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 import { DOORS, type DoorId } from "@/data/site";
 import { DoorsScene3D } from "@/components/DoorsScene3D";
 import { DisciplineView } from "@/components/DisciplineView";
+import { ChristmasStringLights, SnowCap } from "@/components/WinterDecor";
 import { scrollToPosition } from "@/lib/smoothScroll";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
 
@@ -123,8 +124,16 @@ export function DoorsSection({ selectedDoor, onSelectDoor }: DoorsSectionProps) 
         />
       ) : (
         <div className="relative flex flex-col justify-between min-h-[100dvh] pt-20 pb-8">
+          {/* Full-section WebGL Doors Canvas (no cropped canvas box cutting through floor snowbanks) */}
+          <DoorsScene3D
+            activeDoorId={hoveredDoor}
+            enteringDoorId={enteringDoor}
+            onHoverDoor={setHoveredDoor}
+            onEnterDoor={triggerDoorEnter}
+          />
+
           {/* Heading */}
-          <div className="container mx-auto max-w-7xl px-4 sm:px-6 text-center relative z-20">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6 text-center relative z-20 pointer-events-none">
             <h2 className="text-3xl sm:text-5xl md:text-[3.4rem] font-heading font-bold tracking-tight text-white">
               Magic happens behind the doors
             </h2>
@@ -133,13 +142,11 @@ export function DoorsSection({ selectedDoor, onSelectDoor }: DoorsSectionProps) 
             </p>
           </div>
 
-          {/* 3D Interactive Doors Canvas + Floating Frosted Blurry Card BESIDE the Opening Door */}
-          <div className="relative flex-1 flex items-center justify-center my-1">
-            <DoorsScene3D
-              activeDoorId={hoveredDoor}
-              enteringDoorId={enteringDoor}
-              onHoverDoor={setHoveredDoor}
-              onEnterDoor={triggerDoorEnter}
+          {/* Draped String Lights & Floating Frosted Card */}
+          <div className="relative flex-1 min-h-[560px] md:min-h-[680px] lg:min-h-0 flex items-center justify-center my-1 pt-2 sm:pt-4 pointer-events-none">
+            <ChristmasStringLights
+              variant="garland"
+              className="absolute top-0 left-0 right-0 z-40"
             />
 
             {activeSpec && !enteringDoor && (
@@ -181,8 +188,8 @@ export function DoorsSection({ selectedDoor, onSelectDoor }: DoorsSectionProps) 
           </div>
 
           {/* Quick-Enter Selector Pills */}
-          <div className="container mx-auto max-w-5xl px-4 pb-12 xl:pb-0 relative z-20">
-            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div className="container mx-auto max-w-5xl px-4 pb-12 xl:pb-0 relative z-20 pointer-events-none">
+            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-4 sm:gap-x-3.5 sm:gap-y-4">
               {DOORS.map((door) => {
                 const isHovered = hoveredDoor === door.id;
                 return (
@@ -193,12 +200,13 @@ export function DoorsSection({ selectedDoor, onSelectDoor }: DoorsSectionProps) 
                     onMouseLeave={() => setHoveredDoor(null)}
                     onFocus={() => setHoveredDoor(door.id)}
                     onClick={() => triggerDoorEnter(door.id)}
-                    className={`btn-tactile-desktop inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer ${
+                    className={`pointer-events-auto btn-tactile-desktop relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer ${
                       isHovered
                         ? "bg-[#f4f1ea] text-[#14161b] border-[#f4f1ea] -translate-y-0.5 shadow-lg"
                         : "bg-[#222a30]/95 text-[#e2e8f0] border-white/15 hover:border-white/35"
                     }`}
                   >
+                    <SnowCap variant="badge" />
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: door.colorHex }}

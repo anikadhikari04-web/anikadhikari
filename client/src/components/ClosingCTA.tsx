@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
+import { SnowCap } from "@/components/WinterDecor";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -60,8 +61,9 @@ export function ClosingCTA() {
         <div className="cta-reveal flex flex-wrap items-center gap-4">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#f4f1ea] text-[#14161b] font-bold text-sm hover:-translate-y-0.5 active:scale-95 transition-transform"
+            className="btn-tactile-desktop relative inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#f4f1ea] text-[#14161b] font-bold text-sm cursor-pointer"
           >
+            <SnowCap variant="pill" />
             <span>Start a project</span>
             <span className="w-8 h-8 rounded-full bg-[#14161b] text-[#f4f1ea] inline-flex items-center justify-center">
               <ArrowRight className="w-3.5 h-3.5" />
@@ -70,8 +72,9 @@ export function ClosingCTA() {
 
           <Link
             href="/portfolio"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+            className="btn-tactile-desktop relative inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition-colors cursor-pointer"
           >
+            <SnowCap variant="pill" />
             See my work
           </Link>
         </div>

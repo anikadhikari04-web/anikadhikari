@@ -4,6 +4,7 @@ import { MessageCircle, Mail, X } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
 import { SITE } from "@/data/site";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
+import { SnowCap } from "@/components/WinterDecor";
 
 /**
  * Refined architectural studio quick-connect dock (replaces generic bright
@@ -47,7 +48,7 @@ export default function FloatingContact() {
 
   return (
     <div
-      className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5"
+      className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-2.5"
       aria-label="Quick chat shortcuts"
     >
       {open && (
@@ -92,8 +93,9 @@ export default function FloatingContact() {
         onClick={toggleMenu}
         aria-expanded={open}
         aria-label={open ? "Close quick chat menu" : "Open quick chat menu"}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#181a1f]/95 hover:bg-[#181a1f] text-[#f4f1ea] border border-white/20 shadow-[0_12px_32px_rgba(0,0,0,0.32)] backdrop-blur-md text-xs font-medium cursor-pointer transition-colors"
+        className="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#181a1f]/95 hover:bg-[#181a1f] text-[#f4f1ea] border border-white/20 shadow-[0_12px_32px_rgba(0,0,0,0.32)] backdrop-blur-md text-xs font-medium cursor-pointer transition-colors"
       >
+        <SnowCap variant="badge" className="-top-[9px] left-[8%] w-[84%]" />
         {open ? (
           <>
             <X className="w-3.5 h-3.5" />

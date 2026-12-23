@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="260" viewBox="0 0 1600 260">
+
+  <defs>
+    <linearGradient id="snowTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#f3f8ff"/>
+      <stop offset="82%" stop-color="#d7e6f6"/>
+      <stop offset="100%" stop-color="#a8c2de"/>
+    </linearGradient>
+    <linearGradient id="snowRidgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#e3effc" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="snowUnderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bdd4ec" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7f9fc2" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="icicleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eaf4ff" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#b8d6f5" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e4f2ff" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="snowShadow" x="-8%" y="-15%" width="116%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#040812" flood-opacity="0.45"/>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <defs>
+    <linearGradient id="bankBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#e9f2fc"/>
+      <stop offset="100%" stop-color="#adc6e0"/>
+    </linearGradient>
+    <linearGradient id="bankShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8aa8c9" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#5e7fa4" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer left bank + 3 between-door mounds + outer right bank -->
+  <g filter="url(#snowShadow)">
+    <path d="M 0,110 C 65,68 150,74 220,126 C 275,166 375,168 430,130 C 470,102 515,96 555,130 C 605,172 715,170 765,128 C 805,94 845,94 885,128 C 935,172 1045,172 1095,128 C 1135,96 1180,102 1220,130 C 1275,168 1370,166 1425,122 C 1485,74 1545,66 1600,98 L 1600,248 C 1450,256 1260,238 1080,248 C 890,258 720,236 530,248 C 340,258 170,240 0,248 Z" fill="url(#bankBody)"/>
+    <!-- Subtle shadow depressions where the 4 doors meet the snow -->
+    <ellipse cx="325" cy="164" rx="88" ry="12" fill="url(#bankShadow)"/>
+    <ellipse cx="660" cy="166" rx="88" ry="12" fill="url(#bankShadow)"/>
+    <ellipse cx="990" cy="166" rx="88" ry="12" fill="url(#bankShadow)"/>
+    <ellipse cx="1320" cy="164" rx="88" ry="12" fill="url(#bankShadow)"/>
+    <!-- Crisp sunlit/moonlit ridges on the 5 snow mounds -->
+    <path d="M 18,112 C 78,78 148,84 205,124 C 145,104 82,102 18,124 Z" fill="#ffffff" opacity="0.9"/>
+    <path d="M 450,128 C 482,106 512,104 542,128 C 510,118 480,118 450,134 Z" fill="#ffffff" opacity="0.88"/>
+    <path d="M 782,126 C 812,102 842,102 872,126 C 840,116 812,116 782,132 Z" fill="#ffffff" opacity="0.88"/>
+    <path d="M 1112,128 C 1142,106 1172,106 1204,128 C 1172,118 1142,118 1112,134 Z" fill="#ffffff" opacity="0.88"/>
+    <path d="M 1438,122 C 1492,82 1546,76 1592,104 C 1542,96 1490,104 1438,132 Z" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

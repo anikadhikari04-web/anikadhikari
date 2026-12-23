@@ -163,7 +163,8 @@ export function DoorsScene3D({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181f23);
-    scene.fog = new THREE.Fog(0x181f23, 14, 30);
+    const sceneFog = new THREE.Fog(0x181f23, 32, 60);
+    scene.fog = sceneFog;
 
     const baseFov = 40;
     const camera = new THREE.PerspectiveCamera(
@@ -186,19 +187,23 @@ export function DoorsScene3D({
     const getCameraFraming = () => {
       const aspect = host.clientWidth / Math.max(1, host.clientHeight);
       if (isStackedGrid()) {
-        // Fit 2x2 doors (~4.5w x 7.55h) comfortably inside mobile & tablet screens without edge clipping
-        const zForW = 5.4 / (0.728 * Math.max(0.45, aspect));
+        // Fit 2x2 doors cleanly inside stacked corridor between top heading/garland and bottom pills
+        const zForW = 5.4 / (0.60 * Math.max(0.45, aspect));
+        const zMinForH = host.clientWidth < 640 ? 22.2 : 22.8;
+        const lookY = host.clientWidth < 640 ? 4.02 : 4.24;
         return {
-          y: 3.72,
-          z: Math.max(11.6, zForW),
-          lookY: 3.68,
+          y: lookY + 0.08,
+          z: Math.max(zMinForH, zForW),
+          lookY,
         };
       }
-      if (aspect < 1.05) return { y: 1.82, z: 11.4, lookY: 1.66 };
-      if (aspect < 1.38) return { y: 1.82, z: 9.4, lookY: 1.66 };
-      return { y: 1.82, z: 7.8, lookY: 1.66 };
+      if (aspect < 1.05) return { y: 2.18, z: 12.8, lookY: 2.08 };
+      if (aspect < 1.38) return { y: 2.18, z: 10.9, lookY: 2.08 };
+      return { y: 2.18, z: 10.0, lookY: 2.08 };
     };
     const initialFrame = getCameraFraming();
+    sceneFog.near = initialFrame.z + 10;
+    sceneFog.far = initialFrame.z + 30;
     camera.position.set(0, initialFrame.y, initialFrame.z);
     camera.lookAt(0, initialFrame.lookY, 0);
 
@@ -229,34 +234,47 @@ export function DoorsScene3D({
 
     const disposables: { dispose: () => void }[] = [];
 
-    // Studio Floor
-    const floorGeo = new THREE.PlaneGeometry(42, 20);
+    // Matte Winter Floor (depthWrite: false so floor never slices horizontally through snow mound bottoms)
+    const floorGeo = new THREE.PlaneGeometry(48, 22);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x13181c,
-      roughness: 0.45,
-      metalness: 0.25,
+      color: 0x13191d,
+      roughness: 0.98,
+      metalness: 0.0,
+      depthWrite: false,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
+    floor.renderOrder = -1;
     floor.receiveShadow = profile.enableShadows;
     scene.add(floor);
 
     // Back Wall + Architectural Baseboard Molding + Mobile Upper Tier Shelf
+    const texLoader = new THREE.TextureLoader();
+    const loadSceneTex = (url: string) => {
+      const t = texLoader.load(url);
+      t.colorSpace = THREE.SRGBColorSpace;
+      disposables.push(t);
+      return t;
+    };
+
+    const wallLowPolyTex = loadSceneTex("/assets/winter/12-snowy-lowpoly-background.webp");
     const wallGeo = new THREE.PlaneGeometry(42, 24);
     const wallMat = new THREE.MeshStandardMaterial({
-      color: 0x1d252a,
-      roughness: 0.85,
-      metalness: 0.05,
+      map: wallLowPolyTex,
+      color: 0xdbe5ef,
+      roughness: 0.88,
+      metalness: 0.04,
     });
     const backWall = new THREE.Mesh(wallGeo, wallMat);
-    backWall.position.set(0, 10.5, -0.45);
+    backWall.position.set(0, 7.6, -0.45);
+    backWall.renderOrder = -2;
     scene.add(backWall);
 
     const moldingGeo = new THREE.BoxGeometry(42, 0.14, 0.08);
     const moldingMat = new THREE.MeshStandardMaterial({
-      color: 0x2a333a,
-      roughness: 0.55,
-      metalness: 0.12,
+      color: 0x1a2026,
+      roughness: 0.72,
+      metalness: 0.06,
     });
     const molding = new THREE.Mesh(moldingGeo, moldingMat);
     molding.position.set(0, 0.07, -0.41);
@@ -268,10 +286,78 @@ export function DoorsScene3D({
     upperShelf.visible = isStackedGrid();
     scene.add(upperShelf);
 
+    const snowMat = new THREE.MeshStandardMaterial({
+      color: 0xeef4fb,
+      emissive: new THREE.Color(0x162233),
+      emissiveIntensity: 0.14,
+      roughness: 0.62,
+      metalness: 0.04,
+    });
+
+    // Load exact Target #2 photorealistic pine+snow arch garlands & icicles
+    const archPineTex = loadSceneTex("/assets/winter/door-arch-pine-snow.webp");
+    const archPineMat = new THREE.MeshBasicMaterial({
+      map: archPineTex,
+      transparent: true,
+      alphaTest: 0.015,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const archPineGeo = new THREE.PlaneGeometry(2.38, 1.42);
+    disposables.push(archPineMat, archPineGeo);
+
+    const snowFloorMoundsDesktop = new THREE.Group();
+    const snowFloorMoundsStacked = new THREE.Group();
+
+    const addPropBillboard = (
+      target: THREE.Group,
+      url: string,
+      w: number,
+      h: number,
+      x: number,
+      y: number,
+      z: number
+    ) => {
+      const tex = loadSceneTex(url);
+      const geo = new THREE.PlaneGeometry(w, h);
+      const mat = new THREE.MeshBasicMaterial({
+        map: tex,
+        transparent: true,
+        alphaTest: 0.04,
+        depthWrite: false,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.renderOrder = 2;
+      target.add(mesh);
+      disposables.push(geo, mat);
+    };
+
+    // Desktop 4-across uncut snow+gift+lantern cutouts aligned cleanly to door bottom baseline (never clipped by floor)
+    addPropBillboard(snowFloorMoundsDesktop, "/assets/winter/door-pile-left-lantern.webp", 6.78, 1.597, -6.49, 0.39, 0.36);
+    addPropBillboard(snowFloorMoundsDesktop, "/assets/winter/door-pile-mid-1.webp", 1.52, 0.697, -2.55, 0.18, 0.34);
+    addPropBillboard(snowFloorMoundsDesktop, "/assets/winter/door-pile-mid-2.webp", 1.62, 0.688, 0.0, 0.18, 0.34);
+    addPropBillboard(snowFloorMoundsDesktop, "/assets/winter/door-pile-mid-3.webp", 1.55, 0.661, 2.55, 0.17, 0.34);
+    addPropBillboard(snowFloorMoundsDesktop, "/assets/winter/door-pile-right-lantern.webp", 6.86, 1.602, 6.49, 0.39, 0.36);
+
+    // Tablet/mobile 2x2 floor & upper shelf crisp snowbanks grounded flush on door bottom baseline & shelf
+    addPropBillboard(snowFloorMoundsStacked, "/assets/winter/door-pile-left-lantern.webp", 5.10, 1.201, -3.585, 0.29, 0.36);
+    addPropBillboard(snowFloorMoundsStacked, "/assets/winter/door-pile-mid-2.webp", 1.38, 0.586, 0.0, 0.15, 0.34);
+    addPropBillboard(snowFloorMoundsStacked, "/assets/winter/door-pile-right-lantern.webp", 5.15, 1.204, 3.59, 0.29, 0.36);
+    addPropBillboard(snowFloorMoundsStacked, "/assets/winter/door-pile-mid-1.webp", 1.25, 0.573, -2.1, 4.10, 0.22);
+    addPropBillboard(snowFloorMoundsStacked, "/assets/winter/door-pile-mid-3.webp", 1.25, 0.533, 2.1, 4.08, 0.22);
+
+    const stackedNow = isStackedGrid();
+    snowFloorMoundsDesktop.visible = !stackedNow;
+    snowFloorMoundsStacked.visible = stackedNow;
+    scene.add(snowFloorMoundsDesktop);
+    scene.add(snowFloorMoundsStacked);
+
     const bumpTex = createFlutedBumpTexture();
     const shadowTex = createContactShadowTexture();
     disposables.push(
       upperShelfGeo,
+      snowMat,
       floorGeo,
       floorMat,
       wallGeo,
@@ -348,13 +434,16 @@ export function DoorsScene3D({
       opacity: 0.85,
     });
 
-    // Larger, high-legibility nameplate plaque
+    // Larger, high-legibility nameplate plaque + handle snow dab
     const plateGeo = new THREE.BoxGeometry(1.12, 0.36, 0.022);
     const handleBaseGeo = new THREE.CylinderGeometry(0.042, 0.042, 0.045, 16);
     handleBaseGeo.rotateX(Math.PI / 2);
     const handleLeverGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.29, 12);
     handleLeverGeo.rotateZ(Math.PI / 2);
     handleLeverGeo.translate(-0.125, 0, 0);
+    const handleSnowGeo = new THREE.SphereGeometry(0.055, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
+    handleSnowGeo.scale(1.6, 0.52, 0.58);
+    handleSnowGeo.translate(-0.125, 0.02, 0);
     const keyholeGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.02, 12);
     keyholeGeo.rotateX(Math.PI / 2);
 
@@ -385,6 +474,7 @@ export function DoorsScene3D({
       plateGeo,
       handleBaseGeo,
       handleLeverGeo,
+      handleSnowGeo,
       keyholeGeo,
       hitGeo,
       hitMat
@@ -447,6 +537,11 @@ export function DoorsScene3D({
       frameMesh.receiveShadow = profile.enableShadows;
       group.add(frameMesh);
 
+      // Photorealistic Target #2 pine holly garland + snow arch + icicles hugging IN FRONT OF upper door arch
+      const archPineMesh = new THREE.Mesh(archPineGeo, archPineMat);
+      archPineMesh.position.set(0, 2.97, 0.095);
+      group.add(archPineMesh);
+
       // Deep dark interior chamber behind the door
       const portalMesh = new THREE.Mesh(portalGeo, portalBackMat);
       portalMesh.position.set(0, 0.04, -1.08);
@@ -500,7 +595,7 @@ export function DoorsScene3D({
       hinge.add(plateMesh);
       disposables.push(plateTex, plateMat);
 
-      // Brass handle + keyhole on front face
+      // Brass handle + tiny handle snow dab + keyhole on front face
       const handleBase = new THREE.Mesh(handleBaseGeo, brassMat);
       handleBase.position.set(doorW - 0.22, 1.28, 0.022);
       hinge.add(handleBase);
@@ -509,6 +604,8 @@ export function DoorsScene3D({
       handlePivot.position.set(doorW - 0.22, 1.28, 0.055);
       const handleLever = new THREE.Mesh(handleLeverGeo, brassMat);
       handlePivot.add(handleLever);
+      const handleSnow = new THREE.Mesh(handleSnowGeo, snowMat);
+      handlePivot.add(handleSnow);
       hinge.add(handlePivot);
 
       const keyhole = new THREE.Mesh(keyholeGeo, brassMat);
@@ -620,7 +717,12 @@ export function DoorsScene3D({
       renderer.setSize(w, h);
 
       const stacked = isStackedGrid();
+      const framing = getCameraFraming();
+      sceneFog.near = framing.z + 10;
+      sceneFog.far = framing.z + 30;
       upperShelf.visible = stacked;
+      snowFloorMoundsDesktop.visible = !stacked;
+      snowFloorMoundsStacked.visible = stacked;
       doorRigs.forEach((rig) => {
         const next = getDoorTargetCoords(rig.index, stacked);
         rig.baseX = next.x;
@@ -740,6 +842,8 @@ export function DoorsScene3D({
           camera.updateProjectionMatrix();
         }
         const framing = getCameraFraming();
+        sceneFog.near = framing.z + 10;
+        sceneFog.far = framing.z + 30;
         camera.position.x += (parallax.x - camera.position.x) * 0.07;
         camera.position.y += (framing.y + parallax.y * 0.5 - camera.position.y) * 0.07;
         camera.position.z += (framing.z - camera.position.z) * 0.08;
@@ -824,7 +928,7 @@ export function DoorsScene3D({
   return (
     <div
       ref={hostRef}
-      className="w-full h-[64dvh] sm:h-[68vh] lg:h-[76vh] min-h-[440px] max-h-[860px] relative"
+      className="absolute inset-0 w-full h-full z-10"
     />
   );
 }

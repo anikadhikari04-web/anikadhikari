@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 
-export type ThemeMode = "light" | "dark";
+export type ThemeMode = "dark";
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -11,25 +11,16 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // Always start in Dark Mode on initial load and every page reload;
-  // only pulling the top-right PullChainSwitch changes it to Light Mode for the active session.
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
-
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-    } else {
-      root.classList.remove("dark");
-    }
-  }, [theme]);
+    document.documentElement.classList.add("dark");
+  }, []);
 
-  const toggleTheme = () => {
-    setThemeState((prev) => (prev === "light" ? "dark" : "light"));
+  const noop = () => {
+    document.documentElement.classList.add("dark");
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: setThemeState }}>
+    <ThemeContext.Provider value={{ theme: "dark", toggleTheme: noop, setTheme: noop }}>
       {children}
     </ThemeContext.Provider>
   );

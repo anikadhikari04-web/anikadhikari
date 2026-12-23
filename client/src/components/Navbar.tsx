@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ChevronDown, Maximize2, Minimize2, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE, SKILLS_DROPDOWN_ITEMS } from "@/data/site";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
+import { SnowCap } from "@/components/WinterDecor";
 
 function formatLocalClock(now: Date): string {
   const timeStr = now
@@ -213,7 +214,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary navigation"
-          className="container mx-auto max-w-7xl 2xl:max-w-[1600px] px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4 pr-12 sm:pr-16"
+          className="container mx-auto max-w-7xl 2xl:max-w-[1600px] px-4 sm:px-6 lg:pl-10 pr-16 sm:pr-24 lg:pr-24 h-16 flex items-center justify-between gap-4"
         >
           {/* Mobile & Tablet Brand (logo + name reloads homepage) */}
           <a
@@ -383,15 +384,16 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* Right Controls: Live Clock Pill + Fullscreen Toggle */}
+          {/* Right Controls: Live Clock Pill + Fullscreen Toggle with Winter Frosting */}
           <div className="hidden sm:flex items-center gap-2">
             <span
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-full border text-[11px] font-mono tabular-nums whitespace-nowrap ${
+              className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full border text-[11px] font-mono tabular-nums whitespace-nowrap ${
                 isDarkRoute
                   ? "border-white/20 text-[#e2e8f0] bg-white/[0.04]"
                   : "border-[var(--border-subtle)] text-[var(--ink-secondary)]"
               }`}
             >
+              <SnowCap variant="navpill" />
               {clockLabel}
             </span>
 
@@ -403,12 +405,13 @@ export function Navbar() {
               }}
               aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
               title={isFullscreen ? "Exit fullscreen" : "Fullscreen mode"}
-              className={`btn-tactile-desktop hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full border cursor-pointer ${
+              className={`btn-tactile-desktop relative hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full border cursor-pointer ${
                 isDarkRoute
                   ? "border-white/20 text-[#e2e8f0] hover:bg-white/10"
                   : "border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:bg-black/5 dark:hover:bg-white/10"
               }`}
             >
+              <SnowCap variant="navcircle" />
               {isFullscreen ? (
                 <Minimize2 className="w-3.5 h-3.5" />
               ) : (

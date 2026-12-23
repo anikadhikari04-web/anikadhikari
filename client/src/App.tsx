@@ -8,6 +8,7 @@ import { PullChainSwitch } from "@/components/PullChainSwitch";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import { WinterSnowfallOverlay } from "@/components/WinterDecor";
 import { initLenisWithGSAP, scrollToPosition } from "@/lib/smoothScroll";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
 
@@ -110,6 +111,7 @@ export default function App() {
         <div className="flex flex-col min-h-screen bg-[var(--bg-page)] text-[var(--ink-primary)] font-sans relative">
           <Navbar />
           <PullChainSwitch />
+          <WinterSnowfallOverlay />
 
           <main className="flex-grow relative z-10 overflow-x-clip">
             <Router />

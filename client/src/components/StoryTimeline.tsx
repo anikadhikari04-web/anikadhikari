@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Clock } from "lucide-react";
 import { STORY_TIMELINE } from "@/data/site";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
+import { SnowCap } from "@/components/WinterDecor";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -142,11 +143,17 @@ export function StoryTimeline() {
               Let&apos;s go back in time.
             </h2>
 
-            <div
-              ref={yearRef}
-              className="text-[clamp(4rem,10vw,6.8rem)] font-heading font-extrabold leading-none tracking-tight text-white tabular-nums my-4"
-            >
-              {current.year}
+            <div className="relative inline-block">
+              <SnowCap
+                variant="text-bar"
+                className="-top-[6px] left-[2px] w-[124px] sm:w-[155px] opacity-90"
+              />
+              <div
+                ref={yearRef}
+                className="text-[clamp(4rem,10vw,6.8rem)] font-heading font-extrabold leading-none tracking-tight text-white tabular-nums my-4"
+              >
+                {current.year}
+              </div>
             </div>
 
             <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#cfd7e0] mb-4">
@@ -182,14 +189,24 @@ export function StoryTimeline() {
                     isActive ? "opacity-100" : "opacity-65 hover:opacity-90"
                   }`}
                 >
-                  {/* Timeline Node Dot with Exaggerated Active Halo */}
+                  {/* Festive Glowing Lantern Timeline Node */}
                   <span
                     className={`absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
                       isActive
-                        ? "bg-[#b4d69c] border-[#f4f1ea] shadow-[0_0_0_5px_rgba(180,214,156,0.2),0_0_18px_rgba(180,214,156,0.75)] scale-125"
-                        : "bg-[#222a30] border-white/35"
+                        ? "timeline-node--winter bg-[#ffe699] border-[#fff8d6] scale-125"
+                        : "bg-[#222a30] border-[#ffd86b]/55 shadow-[0_0_10px_rgba(255,190,70,0.45)]"
                     }`}
-                  />
+                  >
+                    {isActive && (
+                      <img
+                        src="/assets/winter/14-timeline-node-glow.svg"
+                        alt=""
+                        aria-hidden="true"
+                        draggable="false"
+                        className="pointer-events-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 max-w-none"
+                      />
+                    )}
+                  </span>
 
                   <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#aeb9c4] mb-1.5">
                     {item.period}

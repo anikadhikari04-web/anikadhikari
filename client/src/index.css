@@ -368,7 +368,157 @@ html.dark .portrait-cutout-shadow {
   margin-top: 0.375rem;
 }
 
+/* Winter Festive Layer: Pure GPU-Composited Image-Tile Snowfall & Twinkling Lights (Zero Particle Loop) */
+@keyframes snowfall-tile-slow {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  50% {
+    transform: translate3d(18px, -25%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes snowfall-tile-drift {
+  0% {
+    transform: translate3d(-14px, -50%, 0);
+  }
+  50% {
+    transform: translate3d(14px, -25%, 0);
+  }
+  100% {
+    transform: translate3d(-14px, 0%, 0);
+  }
+}
+
+@keyframes christmas-bulb-blink {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.94);
+    filter: brightness(0.78);
+  }
+  45%,
+  58% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: brightness(1.32);
+  }
+}
+
+@keyframes edison-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.snow-tile-layer {
+  position: absolute;
+  left: -32px;
+  right: -32px;
+  top: 0;
+  height: 200%;
+  background-repeat: repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.snow-tile-far {
+  animation: snowfall-tile-slow 24s linear infinite;
+}
+
+.snow-tile-near {
+  animation: snowfall-tile-drift 16s linear infinite;
+}
+
+.bulb-twinkle {
+  animation: christmas-bulb-blink var(--blink-dur, 2.2s) ease-in-out var(--blink-delay, 0s) infinite;
+  transform-origin: top center;
+  will-change: opacity, transform;
+}
+
+.edison-aura {
+  animation: edison-glow-pulse 2.6s ease-in-out infinite;
+}
+
+/* Kit Photorealistic Winter Asset Styles & Physics Keyframes */
+.snow-overlay {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 8px rgba(3, 8, 18, 0.42));
+}
+
+.christmas-lights-bar--pulse {
+  animation: lightsTwinklePNG 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes lightsTwinklePNG {
+  0% {
+    opacity: 0.88;
+    filter: drop-shadow(0 2px 8px rgba(255, 186, 74, 0.35)) brightness(0.98);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 3px 18px rgba(255, 206, 107, 0.65)) brightness(1.12);
+  }
+  100% {
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 12px rgba(255, 118, 92, 0.44)) brightness(1.04);
+  }
+}
+
+.edison-bulb-sway {
+  transform-origin: top center;
+  animation: gentleBulbSway 6.5s ease-in-out infinite;
+}
+
+@keyframes gentleBulbSway {
+  0%,
+  100% {
+    transform: rotate(-1.35deg);
+  }
+  50% {
+    transform: rotate(1.35deg);
+  }
+}
+
+.timeline-node--winter {
+  box-shadow: 0 0 0 4px rgba(255, 200, 87, 0.2), 0 0 18px rgba(255, 186, 66, 0.78);
+  animation: nodeHolidayPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes nodeHolidayPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 14px rgba(255, 190, 70, 0.65);
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 24px rgba(255, 210, 110, 0.95);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .snow-tile-far,
+  .snow-tile-near,
+  .bulb-twinkle,
+  .edison-aura,
+  .christmas-lights-bar--pulse,
+  .edison-bulb-sway,
+  .timeline-node--winter {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

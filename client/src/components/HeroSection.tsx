@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import gsap from "gsap";
 import { ArrowRight, ArrowDown } from "lucide-react";
-import portraitLight from "@/assets/anik-light.png";
-import portraitDark from "@/assets/anik-dark.png";
-import heroBgLight from "@/assets/hero-bg-light.jpg";
-import heroBgDark from "@/assets/hero-bg-dark.jpg";
 import { HERO_ROLES, SITE, type DoorId } from "@/data/site";
 import { AbilityCardModal } from "@/components/AbilityCardModal";
 import { scrollToPosition } from "@/lib/smoothScroll";
 import { getDeviceMotionProfile } from "@/lib/devicePerf";
+import {
+  ChristmasStringLights,
+  SnowCap,
+  SnowdriftBank,
+} from "@/components/WinterDecor";
 
 interface HeroSectionProps {
   onSelectDoor?: (doorId: DoorId) => void;
@@ -216,38 +217,38 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
     <>
       <section
         ref={heroRef}
-        className="relative min-h-[100dvh] pt-20 sm:pt-24 pb-6 px-4 sm:px-6 lg:px-10 flex flex-col justify-between overflow-hidden"
+        className="relative min-h-[100dvh] pt-28 sm:pt-32 lg:pt-28 2xl:pt-24 pb-4 sm:pb-5 px-4 sm:px-6 lg:px-10 flex flex-col justify-between overflow-hidden"
       >
-        {/* Polygonal Geometric Background Layer (Light & Dark themes, Home section only) */}
+        {/* Dark Snowy Low-Poly Geometric Wallpaper */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0 pointer-events-none select-none"
         >
           <img
-            src={heroBgLight}
+            src="/assets/winter/12-snowy-lowpoly-background.webp"
             alt=""
             draggable="false"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-100 dark:opacity-0 transition-opacity duration-500"
+            className="absolute inset-0 w-full h-full object-cover object-center"
           />
-          <img
-            src={heroBgDark}
-            alt=""
-            draggable="false"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-0 dark:opacity-100 transition-opacity duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-black/[0.04] dark:from-black/25 dark:via-transparent dark:to-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/25" />
         </div>
 
-        <div className="relative z-10 container mx-auto max-w-7xl 2xl:max-w-[1520px] my-auto w-full pb-3 sm:pb-4">
+        {/* Blinking Photorealistic Christmas Fairy String Lights draped beneath Navbar */}
+        <ChristmasStringLights
+          variant="hero"
+          className="absolute top-14 sm:top-[58px] left-0 right-0 z-40"
+        />
+
+        <div className="relative z-10 container mx-auto max-w-7xl 2xl:max-w-[1520px] my-auto w-full pb-16 sm:pb-20 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Editorial Column (Scaled larger across screens cleanly) */}
             <div className="lg:col-span-7 min-w-0 w-full flex flex-col items-start">
-              <div className="hero-stagger inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] mb-4 sm:mb-5">
+              <div className="hero-stagger lg:mt-4 xl:mt-2 2xl:mt-0 inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] mb-4 sm:mb-5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>{SITE.availability}</span>
               </div>
 
-              <h1 className="hero-stagger text-[clamp(2.75rem,5.9vw,5.25rem)] font-heading font-bold leading-[1.01] tracking-tight text-[var(--ink-primary)]">
+              <h1 className="hero-stagger relative text-[clamp(2.75rem,5.9vw,5.25rem)] font-heading font-bold leading-[1.01] tracking-tight text-[var(--ink-primary)]">
                 Hi, I&apos;m {SITE.shortName}.
                 <span className="block text-[var(--ink-muted)] dark:text-[#b4c0ce] font-semibold mt-1">
                   I am a
@@ -256,6 +257,9 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
 
               {/* Fixed-Size Tactile Spiral Flip Notepad (only folds pages, never jumps size) */}
               <div className="hero-stagger relative mt-6 sm:mt-7 mb-8 sm:mb-9 w-full max-w-[560px]">
+                {/* Plush 3D snow mound draped over & between top spiral rings */}
+                <SnowCap variant="notepad" />
+
                 {/* Angled background sheets */}
                 <div
                   aria-hidden="true"
@@ -355,9 +359,10 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
                 </button>
               </div>
 
-              {/* Dual Pill CTAs */}
+              {/* Dual Pill CTAs with festive Snow Caps */}
               <div className="hero-stagger flex flex-wrap items-center gap-3.5 sm:gap-4">
-                <Link href="/contact" className="pill-cta-primary">
+                <Link href="/contact" className="pill-cta-primary relative">
+                  <SnowCap variant="pill" />
                   <span>Start a project</span>
                   <span className="cta-circle">
                     <ArrowRight className="w-4 h-4" />
@@ -367,8 +372,9 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
                 <button
                   type="button"
                   onClick={() => scrollToPosition("#doors-stage", { offset: -64 })}
-                  className="pill-cta-secondary"
+                  className="pill-cta-secondary relative"
                 >
+                  <SnowCap variant="pill" />
                   See my work
                 </button>
               </div>
@@ -381,39 +387,29 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
                 onPointerLeave={handlePortraitLeave}
                 className="hero-stagger relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[430px] 2xl:max-w-[490px] mx-auto lg:mx-0 flex justify-center"
               >
-                {/* Feathered 360deg black blending studio shadow behind portrait (Light mode only) */}
-                <div
-                  aria-hidden="true"
-                  className="dark:hidden absolute -inset-x-6 top-2 bottom-2 rounded-full pointer-events-none blur-2xl"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 58% 64% at 50% 54%, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.12) 48%, transparent 76%)",
-                  }}
-                />
-
                 {/* Grounded studio floor shadow ellipse */}
                 <div
                   aria-hidden="true"
                   className="absolute bottom-0 inset-x-8 h-7 rounded-full bg-black/35 blur-xl pointer-events-none"
                 />
 
-                <div ref={portraitWrapRef} className="relative z-10 w-full">
+                <div
+                  ref={portraitWrapRef}
+                  className="relative z-10 w-full"
+                  style={{
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, #000000 84%, transparent 99%)",
+                    maskImage:
+                      "linear-gradient(to bottom, #000000 84%, transparent 99%)",
+                  }}
+                >
                   <img
-                    src={portraitLight}
+                    src="/assets/winter/portrait-anik-snow.webp"
                     alt={SITE.owner}
                     {...({ fetchpriority: "high" } as Record<string, string>)}
                     width={520}
                     height={630}
-                    className="w-full h-auto max-h-[56vh] sm:max-h-[62vh] lg:max-h-[70vh] object-contain object-bottom portrait-cutout-shadow select-none opacity-100 dark:opacity-0 transition-opacity duration-500"
-                    draggable="false"
-                  />
-                  <img
-                    src={portraitDark}
-                    alt=""
-                    aria-hidden="true"
-                    width={520}
-                    height={630}
-                    className="absolute inset-0 w-full h-full max-h-[56vh] sm:max-h-[62vh] lg:max-h-[70vh] object-contain object-bottom portrait-cutout-shadow select-none opacity-0 dark:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    className="w-full h-auto max-h-[56vh] sm:max-h-[62vh] lg:max-h-[68vh] object-contain object-bottom portrait-cutout-shadow select-none"
                     draggable="false"
                   />
                 </div>
@@ -423,22 +419,27 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
                   ref={badgeRef}
                   type="button"
                   onClick={() => setAbilityOpen(true)}
-                  className="btn-tactile-desktop absolute bottom-[3.1rem] sm:bottom-[3.65rem] left-3 sm:left-4 z-20 px-4 py-2 rounded-full bg-[#14161b]/90 hover:bg-[#14161b] text-[#f4f1ea] text-xs font-semibold border border-white/20 shadow-2xl backdrop-blur-md cursor-pointer"
+                  className="btn-tactile-desktop absolute bottom-[3.2rem] sm:bottom-[3.75rem] left-3 sm:left-4 z-20 px-4 py-2 rounded-full bg-[#14161b]/90 hover:bg-[#14161b] text-[#f4f1ea] text-xs font-semibold border border-white/20 shadow-2xl backdrop-blur-md cursor-pointer"
                 >
+                  <SnowCap variant="badge" />
                   My ability card
                 </button>
 
-                {/* Studio Editorial "Anik Adhikari" Nameplate Pill seated neatly lower */}
+                {/* Studio Editorial "Anik Adhikari" Nameplate Pill with wide 3D snow cap */}
                 <Link
                   href="/about"
                   aria-label="Learn more about Anik Adhikari"
-                  className="group/plate hero-nameplate-pill absolute -bottom-4 sm:-bottom-5 inset-x-2 sm:inset-x-4 z-20 flex items-center justify-between gap-3 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#12161a]/90 dark:bg-[#1c2329]/95 text-[#f7f9fb] border border-white/20 shadow-[0_20px_44px_rgba(0,0,0,0.45)] backdrop-blur-xl overflow-hidden cursor-pointer"
+                  className="group/plate hero-nameplate-pill absolute -bottom-4 sm:-bottom-5 inset-x-2 sm:inset-x-4 z-20 flex items-center justify-between gap-3 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#12161a]/90 dark:bg-[#1c2329]/95 text-[#f7f9fb] border border-white/20 shadow-[0_20px_44px_rgba(0,0,0,0.45)] backdrop-blur-xl cursor-pointer"
                 >
-                  {/* Sweeping diagonal light sheen on hover */}
+                  <SnowCap variant="wide" />
+
+                  {/* Clipped diagonal sheen container */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transition-transform duration-700 ease-out group-hover/plate:translate-x-[420%]"
-                  />
+                    className="pointer-events-none absolute inset-0 rounded-full overflow-hidden"
+                  >
+                    <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 transition-transform duration-700 ease-out group-hover/plate:translate-x-[420%]" />
+                  </span>
 
                   <span className="relative flex items-center gap-2.5 min-w-0">
                     <span className="w-2 h-2 rounded-full bg-[#d4af37] shrink-0 shadow-[0_0_8px_rgba(212,175,55,0.75)] transition-transform duration-300 group-hover/plate:scale-125" />
@@ -457,14 +458,23 @@ export function HeroSection({ onSelectDoor }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Bottom Micro-Status Bar with clearance for Direct Chat dock */}
-        <div className="relative z-10 container mx-auto max-w-7xl 2xl:max-w-[1520px] pt-5 pr-28 sm:pr-36 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--ink-muted)] dark:text-[#c5cfd9]">
-          <span>{SITE.bottomLeftStatus}</span>
-          <span className="hidden sm:inline">{SITE.bottomCenterStatus}</span>
+        {/* Corner Snowdrifts & Gift Boxes matching Target #1 */}
+        <SnowdriftBank
+          position="bottom"
+          variant="hero-gifts"
+          className="absolute bottom-0 left-0 right-0 z-[15]"
+        />
+
+        {/* Bottom Micro-Status Bar aligned cleanly beside corner gift piles */}
+        <div className="relative z-30 container mx-auto max-w-7xl 2xl:max-w-[1520px] pt-4 pb-0.5 pl-16 sm:pl-36 lg:pl-36 pr-28 sm:pr-48 lg:pr-56 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.12em]">
+          <span className="text-[#141a24] font-semibold">{SITE.bottomLeftStatus}</span>
+          <span className="hidden sm:inline text-[#141a24] dark:text-[#f1f5f9] dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] font-semibold">
+            {SITE.bottomCenterStatus}
+          </span>
           <button
             type="button"
             onClick={() => scrollToPosition("#doors-stage", { offset: -64 })}
-            className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] transition-colors cursor-pointer group font-semibold"
+            className="inline-flex items-center gap-1 text-[#141a24] hover:text-black transition-colors cursor-pointer group font-bold"
           >
             <span>{SITE.bottomRightStatus}</span>
             <ArrowDown className="w-3 h-3 group-hover:translate-y-0.5 transition-transform" />

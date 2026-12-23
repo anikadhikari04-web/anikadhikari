@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="260" viewBox="0 0 1600 260" preserveAspectRatio="none">
+
+  <defs>
+    <linearGradient id="snowTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#f3f8ff"/>
+      <stop offset="82%" stop-color="#d7e6f6"/>
+      <stop offset="100%" stop-color="#a8c2de"/>
+    </linearGradient>
+    <linearGradient id="snowRidgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#e3effc" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="snowUnderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bdd4ec" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7f9fc2" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="icicleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eaf4ff" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#b8d6f5" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#e4f2ff" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="snowShadow" x="-8%" y="-15%" width="116%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#040812" flood-opacity="0.45"/>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <defs>
+    <linearGradient id="driftBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dbe9f7"/>
+      <stop offset="100%" stop-color="#9cb7d4"/>
+    </linearGradient>
+    <linearGradient id="driftFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#eef5fd"/>
+      <stop offset="100%" stop-color="#c3d8ee"/>
+    </linearGradient>
+  </defs>
+  <!-- Background secondary drift layer for 3D depth -->
+  <path d="M 0,118 C 120,70 235,92 345,142 C 455,192 565,222 720,224 C 895,226 995,188 1125,136 C 1265,86 1445,70 1600,104 L 1600,260 L 0,260 Z" fill="url(#driftBack)" opacity="0.88"/>
+  <!-- Foreground sculpted gravity snowdrift -->
+  <path d="M 0,142 C 85,104 175,116 265,156 C 355,198 445,198 530,222 C 620,246 820,248 925,220 C 1020,188 1095,152 1215,138 C 1355,122 1485,100 1600,122 L 1600,260 L 0,260 Z" fill="url(#driftFront)"/>
+  <!-- Moonlight ridge highlights -->
+  <path d="M 12,146 C 88,112 168,124 256,162 C 325,192 398,200 470,210 C 392,210 318,206 245,176 C 162,142 90,130 12,158 Z" fill="#ffffff" opacity="0.85"/>
+  <path d="M 1590,128 C 1485,108 1355,130 1215,146 C 1105,160 1030,192 950,214 C 1040,202 1125,174 1225,158 C 1360,142 1485,120 1590,138 Z" fill="#ffffff" opacity="0.85"/>
+</svg>
